@@ -1,0 +1,30 @@
+# ── Secrets (NEVER commit these) ──────────────────
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+
+# ── Python ────────────────────────────────────────
+backend/venv/
+backend/__pycache__/
+backend/app/**/__pycache__/
+backend/app/**/*.pyc
+backend/.pytest_cache/
+backend/*.egg-info/
+backend/dist/
+backend/build/
+backend/.mypy_cache/
+
+# ── Node / Frontend ────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── OS / Editor ────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/settings.json
+*.swp
+*.swo

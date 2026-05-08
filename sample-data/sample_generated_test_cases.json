@@ -1,0 +1,144 @@
+[
+  {
+    "id": "tc-001",
+    "testCaseName": "Successful login with valid credentials",
+    "objective": "Verify that a registered user can log in with correct email and password",
+    "preconditions": "User account exists with email test@example.com and password Test@1234. Application is accessible at login URL.",
+    "priority": "High",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "description": "Navigate to the login page",
+        "testData": "https://app.example.com/login",
+        "expectedResult": "Login form is displayed with Email and Password fields"
+      },
+      {
+        "stepNumber": 2,
+        "description": "Enter a valid registered email address in the Email field",
+        "testData": "test@example.com",
+        "expectedResult": "Email is entered without error"
+      },
+      {
+        "stepNumber": 3,
+        "description": "Enter the correct password in the Password field",
+        "testData": "Test@1234",
+        "expectedResult": "Password is masked and accepted"
+      },
+      {
+        "stepNumber": 4,
+        "description": "Click the Login button",
+        "testData": "",
+        "expectedResult": "User is authenticated and redirected to the dashboard"
+      },
+      {
+        "stepNumber": 5,
+        "description": "Verify the user's name or avatar appears in the navigation bar",
+        "testData": "",
+        "expectedResult": "User's display name 'Test User' is visible in the top navigation"
+      }
+    ],
+    "labels": ["smoke", "regression"],
+    "component": "Authentication",
+    "jiraStoryKey": "AUTH-101",
+    "version": 1
+  },
+  {
+    "id": "tc-002",
+    "testCaseName": "Login fails with invalid password",
+    "objective": "Verify that an appropriate error is shown when a user enters an incorrect password",
+    "preconditions": "User account exists with email test@example.com. Application is accessible.",
+    "priority": "High",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "description": "Navigate to the login page",
+        "testData": "https://app.example.com/login",
+        "expectedResult": "Login form is displayed"
+      },
+      {
+        "stepNumber": 2,
+        "description": "Enter a valid registered email address",
+        "testData": "test@example.com",
+        "expectedResult": "Email field accepts the input"
+      },
+      {
+        "stepNumber": 3,
+        "description": "Enter an incorrect password",
+        "testData": "WrongPassword!",
+        "expectedResult": "Password is masked"
+      },
+      {
+        "stepNumber": 4,
+        "description": "Click the Login button",
+        "testData": "",
+        "expectedResult": "An error message 'Invalid email or password' is displayed. User remains on the login page."
+      }
+    ],
+    "labels": ["regression"],
+    "component": "Authentication",
+    "jiraStoryKey": "AUTH-101",
+    "version": 1
+  },
+  {
+    "id": "tc-003",
+    "testCaseName": "Account lockout after 5 consecutive failed login attempts",
+    "objective": "Verify that the account is locked after 5 failed login attempts to prevent brute force attacks",
+    "preconditions": "User account exists with email test@example.com. Account is not currently locked.",
+    "priority": "High",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "description": "Navigate to the login page",
+        "testData": "https://app.example.com/login",
+        "expectedResult": "Login form is displayed"
+      },
+      {
+        "stepNumber": 2,
+        "description": "Enter valid email and an incorrect password. Click Login. Repeat 4 more times (5 total attempts).",
+        "testData": "Email: test@example.com | Password: wrong1, wrong2, wrong3, wrong4, wrong5",
+        "expectedResult": "Error message shown after each attempt"
+      },
+      {
+        "stepNumber": 3,
+        "description": "Attempt to login a 6th time with the correct password",
+        "testData": "Email: test@example.com | Password: Test@1234",
+        "expectedResult": "Account is locked. Message displayed: 'Your account has been locked due to too many failed attempts. Please try again in 30 minutes or contact support.'"
+      }
+    ],
+    "labels": ["regression", "edge"],
+    "component": "Authentication",
+    "jiraStoryKey": "AUTH-101",
+    "version": 1
+  },
+  {
+    "id": "tc-004",
+    "testCaseName": "Login with empty email field",
+    "objective": "Verify that form validation prevents submission when the email field is empty",
+    "preconditions": "Application login page is accessible.",
+    "priority": "Medium",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "description": "Navigate to the login page",
+        "testData": "",
+        "expectedResult": "Login form is displayed"
+      },
+      {
+        "stepNumber": 2,
+        "description": "Leave the email field empty and enter a password",
+        "testData": "Password: AnyPassword1",
+        "expectedResult": "Email field remains empty"
+      },
+      {
+        "stepNumber": 3,
+        "description": "Click the Login button",
+        "testData": "",
+        "expectedResult": "Inline validation error: 'Email is required' displayed beneath the email field. Form is not submitted."
+      }
+    ],
+    "labels": ["regression"],
+    "component": "Authentication",
+    "jiraStoryKey": "AUTH-101",
+    "version": 1
+  }
+]

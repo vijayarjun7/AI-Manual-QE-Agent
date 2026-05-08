@@ -1,0 +1,72 @@
+{
+  "generate_from_raw_text": {
+    "endpoint": "POST /api/v1/generate-testcases",
+    "request": {
+      "rawText": "As a registered user, I want to log in with my email and password so that I can access my personal dashboard.\n\nAcceptance Criteria:\n- Valid credentials redirect to dashboard\n- Invalid credentials show error message\n- Empty fields show validation errors\n- Account locks after 5 failed attempts\n- Password field is always masked",
+      "provider": "groq"
+    }
+  },
+  "generate_from_jira_key": {
+    "endpoint": "POST /api/v1/generate-testcases",
+    "request": {
+      "jiraIssueKey": "AUTH-101",
+      "provider": "groq"
+    }
+  },
+  "generate_manual_fields": {
+    "endpoint": "POST /api/v1/generate-testcases",
+    "request": {
+      "title": "User Login",
+      "description": "Allow users to authenticate with email and password",
+      "acceptanceCriteria": "Valid credentials grant access. Invalid credentials show error. Lockout after 5 attempts.",
+      "jiraIssueKey": "AUTH-101",
+      "provider": "ollama"
+    }
+  },
+  "export_csv": {
+    "endpoint": "POST /api/v1/export/csv",
+    "request": {
+      "testCases": [
+        {
+          "id": "tc-001",
+          "testCaseName": "Successful login with valid credentials",
+          "objective": "Verify login works with correct credentials",
+          "preconditions": "User account exists",
+          "priority": "High",
+          "steps": [
+            { "stepNumber": 1, "description": "Navigate to login page", "testData": "", "expectedResult": "Login form displayed" },
+            { "stepNumber": 2, "description": "Enter valid email and password", "testData": "test@example.com / Test@1234", "expectedResult": "Fields accepted" },
+            { "stepNumber": 3, "description": "Click Login", "testData": "", "expectedResult": "Redirected to dashboard" }
+          ],
+          "labels": ["smoke", "regression"],
+          "component": "Authentication",
+          "jiraStoryKey": "AUTH-101",
+          "version": 1
+        }
+      ],
+      "format": "csv"
+    }
+  },
+  "zephyr_sync": {
+    "endpoint": "POST /api/v1/zephyr/sync",
+    "request": {
+      "projectKey": "MYPROJ",
+      "testCases": [
+        {
+          "id": "tc-001",
+          "testCaseName": "Successful login with valid credentials",
+          "objective": "Verify login works with correct credentials",
+          "preconditions": "User account exists",
+          "priority": "High",
+          "steps": [
+            { "stepNumber": 1, "description": "Navigate to login page", "testData": "", "expectedResult": "Login form displayed" }
+          ],
+          "labels": ["smoke"],
+          "component": "Authentication",
+          "jiraStoryKey": "AUTH-101",
+          "version": 1
+        }
+      ]
+    }
+  }
+}
